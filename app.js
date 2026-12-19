@@ -222,7 +222,9 @@ function render() {
   const v=result();
   const content=page==='overview'?overview(v):page==='roster'?rosterView(v):page==='coverage'?coverageView(v):
     page==='conflicts'?conflictsView(v):page==='team'?teamView():simulatorView();
-  app.innerHTML=shell(content,v);
+  const markup=shell(content,v);
+  if(window.podsyncRender) window.podsyncRender(markup,page);
+  else app.innerHTML=markup;
 }
 function dialog(title,body,footer='') {
   modal.innerHTML='<div class="dialog-head"><h2>'+escape(title)+'</h2><button class="icon-button" data-action="close" aria-label="Close dialog">'+icon('close',18)+'</button></div>'+

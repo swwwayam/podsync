@@ -4,16 +4,18 @@ A browser-based monthly roster planner for a multi-brand operations team. The sa
 
 ## Run locally
 
-Install Node.js 20 or later. From this directory run
+Install Node.js 20.19+ or 22.12+. From this directory run
 
 ```sh
+npm install
 npm start
 ```
 
-Open `http://127.0.0.1:5173`. No package installation or environment variables are required. To use a different port, set `PORT` before starting the server.
+Open `http://127.0.0.1:5173`. Set `PORT` before starting the server to use a different port.
 
 ```sh
 npm test
+npm run typecheck
 npm run build
 ```
 
@@ -35,8 +37,10 @@ Reset demo in Team & rules restores the original local sample after confirmation
 - `engine.js` contains pure calendar, generation, validation and recommendation functions.
 - `seed.js` contains fictional sample data and assignment relationships.
 - `app.js` renders the interface and handles edits, scenarios and browser-local persistence.
+- `src/` mounts the workspace with Framer Motion and provides the launch splash and dashboard entrance.
+- The splash plays once per browser tab session and is skipped when reduced motion is preferred. Dashboard animations apply to cards, with no per-cell heatmap animation.
 - `reference.css` contains the supplied reference design styles. `styles.css` adapts its macOS window, colour palette and components to Podsync, including responsive and reduced-motion styles.
-- `server.js` serves the app locally. `build.js` produces the static deployment.
+- Vite serves the development app. `build.js` produces the static deployment, and `npm run serve` serves that build locally.
 - `engine.test.js` and `app.test.js` run with Node's built-in test runner.
 
 An assignment represents eligibility. A daily allocation records an actual employee-to-process commitment. Each allocation consumes one daily capacity unit and contributes one person to that process's coverage. The generator prioritises processes with fewer eligible employees, prefers primary staff, and tries bounded weekly-off moves when coverage is short. The independent validator checks eligibility, duplicate allocations, capacity, closed processes, weekly-off quotas and required coverage. Publishing requires zero blocking issues.
