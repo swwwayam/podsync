@@ -474,3 +474,38 @@ body { overflow: hidden; background: var(--win); }
   .sb nav { overflow-x: auto; }
   .sb nav button { flex: 0 0 auto; }
 }
+/* Theme the workspace scrollbars without hiding the scroll position. */
+:root {
+  --scroll-track: #1c1c1e;
+  --scroll-thumb: #55555b;
+  --scroll-hover: #74747d;
+  --scroll-active: #0a84ff;
+}
+:root[data-theme=light] {
+  --scroll-track: #f2f2f7;
+  --scroll-thumb: #a5a5ae;
+  --scroll-hover: #81818b;
+  --scroll-active: #007aff;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
+@supports selector(::-webkit-scrollbar) {
+  * { scrollbar-width: auto; scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scroll-track); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb); background-clip: padding-box;
+    border: 2px solid transparent; border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-hover); }
+  ::-webkit-scrollbar-thumb:active { background-color: var(--scroll-active); }
+}
+@media (pointer: fine) and (hover: hover) and (forced-colors: none) {
+  :root {
+    --podsync-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cpath d='M3 2v19l5-5 4 8 3-1-4-8 7-1z' fill='white' stroke='%232b3448' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
+    --podsync-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 24 26'%3E%3Cpath d='M9 13V4a2 2 0 0 1 4 0v6l2-1 5 2c2 1 2 2 2 4l-2 7c-1 2-3 3-6 3h-3c-2 0-3-1-4-3l-5-7c-1-2 1-4 3-2l4 3z' fill='white' stroke='%232b3448' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 9 3, pointer;
+  }
+  body { cursor: var(--podsync-arrow); }
+  button, a, select, input[type=checkbox] { cursor: var(--podsync-pointer); }
+  input:not([type=checkbox]), textarea { cursor: text; }
+  button:disabled, select:disabled, input:disabled { cursor: default; }
+}
