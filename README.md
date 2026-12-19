@@ -106,7 +106,7 @@ I would move workspace data to a shared database, index employee eligibility and
 
 ### 8. What would you improve with another week?
 
-to be honest, a week is not neede for this projec i completed this in few hours still coming to the point I would first add cross-month validation and explicit shift intervals to detect time overlaps. Shared persistence and a reviewable change history would then make the workflow more useful for multiple managers.
+Honestly, I got the first version working in a few hours. With another week, I'd first check how shifts overlap across days and months. After that, I'd add shared storage and a change history so multiple managers can work with the same roster.
 
 ## Assumptions and limitations
 
