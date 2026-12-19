@@ -1,4 +1,4 @@
-# Roster Workspace
+# Podsync
 
 A browser-based monthly roster planner for a multi-brand operations team. The sample workspace contains 35 employees, five pods, 20 brands and 30 processes. January 2027 opens with a generated, validated draft.
 
@@ -17,7 +17,7 @@ npm test
 npm run build
 ```
 
-The build produces static files in `dist/`. For a public submission, import the repository into Vercel and use the included `vercel.json`, or serve the contents of `dist/` from a static hosting provider. Public deployment and repository creation have not been performed.
+The build produces static files in `dist/`. For a public submission, import the repository into Vercel and use the included `vercel.json`, or serve the contents of `dist/` from a static hosting provider.
 
 ## Demonstration
 
@@ -35,7 +35,7 @@ Reset demo in Team & rules restores the original local sample after confirmation
 - `engine.js` contains pure calendar, generation, validation and recommendation functions.
 - `seed.js` contains fictional sample data and assignment relationships.
 - `app.js` renders the interface and handles edits, scenarios and browser-local persistence.
-- `reference.css` contains the styles from the supplied Smart Roster HTML design. `styles.css` adapts its macOS window, colour palette and components to the working application, including responsive and reduced-motion styles.
+- `reference.css` contains the supplied reference design styles. `styles.css` adapts its macOS window, colour palette and components to Podsync, including responsive and reduced-motion styles.
 - `server.js` serves the app locally. `build.js` produces the static deployment.
 - `engine.test.js` and `app.test.js` run with Node's built-in test runner.
 

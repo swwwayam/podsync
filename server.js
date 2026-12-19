@@ -13,4 +13,4 @@ http.createServer(async (req,res) => {
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
     res.end(body);
   } catch { res.writeHead(404).end('Not found'); }
-}).listen(process.env.PORT || 5173, '127.0.0.1', () => console.log('Roster Workspace: http://127.0.0.1:' + (process.env.PORT || 5173)));
+}).listen(process.env.PORT || 5173, '127.0.0.1', () => console.log('Podsync: http://127.0.0.1:' + (process.env.PORT || 5173)));

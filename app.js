@@ -57,12 +57,12 @@ function monthControls() {
 function shell(content,validation) {
   document.documentElement.dataset.theme=state.theme;
   const current=navItems.find(n=>n[0]===page);
-  return '<div class="win"><aside class="sb"><div class="app">Smart Roster</div>'+
+  return '<div class="win"><aside class="sb"><div class="app">Podsync</div>'+
     '<nav aria-label="Main navigation">'+navItems.map(([id,label])=>
     '<button class="'+(id===page?'on':'')+'" data-nav="'+id+'" '+(id===page?'aria-current="page"':'')+'><span>'+label+'</span>'+
     (id==='conflicts'?'<b class="bd '+(validation.issues.length?'':'z')+'">'+validation.issues.length+'</b>':'')+'</button>').join('')+'</nav>'+
     '<div class="usr">Operations · Demo workspace</div></aside>'+
-    '<section class="ct"><header class="tb"><div class="ttl">'+current[1]+' — Smart Roster</div><div class="acts">'+
+    '<section class="ct"><header class="tb"><div class="ttl">'+current[1]+' — Podsync</div><div class="acts">'+
     '<div class="seg theme-switch" aria-label="Color theme"><button data-action="theme-dark" class="'+(state.theme==='dark'?'on':'')+'">Dark</button><button data-action="theme-light" class="'+(state.theme==='light'?'on':'')+'">Light</button></div>'+
     button('Generate roster','generate','','secondary')+button('Publish','publish','','primary',validation.issues.length?'disabled':'')+
     '</div></header><main class="v pad">'+content+'</main></section></div>';

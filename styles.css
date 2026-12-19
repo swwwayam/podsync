@@ -303,7 +303,7 @@ dialog::backdrop { background: #1f2b494d; -webkit-backdrop-filter: blur(3px); ba
 @media (prefers-reduced-transparency: reduce) {
   .sidebar, .topbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* Smart Roster reference window and colour system */
+/* Podsync window and colour system */
 :root, [data-theme=dark] {
   --text: #fff; --muted: rgb(235 235 245 / .65); --faint: rgb(235 235 245 / .45);
   --surface: #2c2c2e; --line: rgb(84 84 88 / .55); --subtle: #3a3a3c;

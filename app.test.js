@@ -17,6 +17,7 @@ test('workspace renders navigation and opens editing dialogs',async()=>{
   globalThis.window={scrollTo(){}};
   await import('./app.js');
   assert.match(elements['#app'].innerHTML,/Dashboard/);
+  assert.match(elements['#app'].innerHTML,/Dashboard — Podsync/);
   assert.match(elements['#app'].innerHTML,/January 2027/);
   assert.match(elements['#app'].innerHTML,/Coverage heatmap/);
   assert.match(elements['#app'].innerHTML,/Validation passed/);
