@@ -435,3 +435,24 @@ body {
   .heat-table th:first-child { width: 135px; }
   .heat-table { min-width: calc(135px + var(--days) * 32px); }
 }
+/* Compact coverage markers keep the grid quiet at every column width. */
+.heat-table tbody th:first-child { box-shadow: none; }
+.heat-cell,
+.heat-cell.good, .heat-cell.gap, .heat-cell.closed,
+[data-theme=dark] .heat-cell.good,
+[data-theme=dark] .heat-cell.gap,
+[data-theme=dark] .heat-cell.closed {
+  display: grid; place-items: center; position: relative;
+  background: transparent; border: 0; border-radius: 5px;
+  color: var(--faint);
+}
+.heat-cell.good::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: #329568;
+}
+[data-theme=dark] .heat-cell.good::before { background: #4cab7d; }
+.heat-cell.gap, [data-theme=dark] .heat-cell.gap { color: var(--red); }
+.heat-cell.closed, [data-theme=dark] .heat-cell.closed { color: var(--faint); }
+.heat-cell:hover { background: var(--subtle); box-shadow: none; }
+.legend i.good { background: #329568; border: 0; border-radius: 50%; }
+[data-theme=dark] .legend i.good { background: #4cab7d; }
