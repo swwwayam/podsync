@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LaunchSplash } from './components/LaunchSplash';
 import { Workspace } from './components/Workspace';
+import { RosterAssistant } from './components/RosterAssistant';
 import { hasLaunched, markLaunched } from './launch-session.js';
 
 declare global {
@@ -46,6 +47,7 @@ function PodsyncApp({ markup, page }: { markup: string; page: string }) {
 }
 
 const root = createRoot(document.getElementById('app')!);
+createRoot(document.getElementById('assistant-root')!).render(<RosterAssistant />);
 window.podsyncRender = (markup, page) => root.render(<PodsyncApp markup={markup} page={page} />);
 import('../app.js').catch(error => {
   console.error('Unable to start Podsync', error);

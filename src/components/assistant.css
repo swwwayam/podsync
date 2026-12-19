@@ -1,0 +1,103 @@
+.assistant-launch, .assistant-orb-button {
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.assistant-launch {
+  position: fixed; right: 28px; bottom: 28px; z-index: 20;
+  width: 52px; height: 52px;
+  filter: drop-shadow(0 6px 18px rgb(93 92 255 / .42));
+}
+.pod-orb {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden;
+  border-radius: 50%; isolation: isolate;
+  box-shadow: 0 0 24px rgb(91 91 231 / .28);
+}
+.pod-orb svg { display: block; width: 100%; height: 100%; }
+.orb-ribbon, .orb-core { transform-box: view-box; transform-origin: 100px 100px; }
+.orb-ribbon-rose { animation: orb-rose 6s ease-in-out infinite alternate; }
+.orb-ribbon-aqua { animation: orb-aqua 5s ease-in-out infinite alternate; }
+.orb-ribbon-violet { animation: orb-violet 7s ease-in-out infinite alternate; }
+.orb-core { animation: orb-pulse 4s ease-in-out infinite alternate; }
+.pod-orb.is-active .orb-ribbon { animation-duration: 1.8s; }
+.pod-orb.is-active .orb-core { animation-duration: 1.4s; }
+.assistant-launch:hover .pod-orb, .assistant-orb-button:hover .pod-orb { box-shadow: 0 0 30px rgb(112 107 255 / .5); }
+@keyframes orb-rose { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes orb-aqua { from { transform: rotate(5deg); } to { transform: rotate(-9deg); } }
+@keyframes orb-violet { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+@keyframes orb-pulse { from { transform: scale(.92); } to { transform: scale(1.08); } }
+
+.assistant-dialog {
+  position: fixed; inset: auto 24px 24px auto; margin: 0;
+  width: min(490px, calc(100vw - 32px)); max-height: min(780px, calc(100dvh - 48px));
+  padding: 20px; border: 1px solid var(--wb); border-radius: 24px;
+  color: var(--t); color-scheme: inherit;
+  background: var(--win);
+  background: color-mix(in srgb, var(--win) 94%, transparent);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glow);
+  backdrop-filter: blur(28px);
+}
+.assistant-dialog[open] { display: flex; flex-direction: column; gap: 12px; }
+.assistant-dialog::backdrop { background: rgb(0 0 0 / .3); backdrop-filter: blur(3px); }
+.assistant-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px; }
+.assistant-head strong { font-size: 19px; letter-spacing: -.035em; }
+.assistant-head small { display: block; color: var(--t2); font-size: 12px; }
+.assistant-dialog button { border: 0; color: inherit; cursor: pointer; }
+.assistant-close {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--card2); font-size: 22px;
+}
+.assistant-stage {
+  display: grid; justify-items: center; gap: 9px; padding: 10px 0 12px;
+  color: var(--t2); font-size: 13px; letter-spacing: .01em;
+}
+.assistant-orb-button { width: 88px; height: 88px; filter: drop-shadow(0 0 14px rgb(10 132 255 / .22)); }
+.assistant-messages {
+  overflow: auto; min-height: 100px; max-height: 310px; display: flex; flex-direction: column; gap: 8px;
+  scrollbar-width: thin; scrollbar-color: var(--t3) transparent;
+}
+.assistant-empty { display: flex; flex-wrap: wrap; gap: 7px; align-content: start; }
+.assistant-empty p { width: 100%; margin: 0 0 3px; color: var(--t2); }
+.assistant-empty button {
+  padding: 7px 11px; border: 1px solid var(--sep); border-radius: 999px; background: var(--card); font-size: 12px;
+}
+.assistant-message {
+  max-width: 88%; padding: 10px 13px; border-radius: 17px;
+  background: var(--card); color: var(--t); overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.assistant-message.from-user {
+  align-self: end; background: var(--card2);
+  background: color-mix(in srgb, var(--blue) 16%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--sep));
+}
+.assistant-proposal {
+  padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--sep);
+}
+.assistant-proposal p { margin: 5px 0; }
+.assistant-proposal small { color: var(--ot); }
+.assistant-proposal div { display: flex; justify-content: end; gap: 8px; margin-top: 8px; }
+.assistant-proposal button, .assistant-form button {
+  border-radius: 12px; padding: 8px 12px; background: var(--card2);
+}
+.assistant-form {
+  display: flex; align-items: end; gap: 6px; padding: 6px;
+  border: 1px solid var(--sep); border-radius: 18px; background: var(--card);
+}
+.assistant-form textarea {
+  flex: 1; min-width: 0; min-height: 36px; max-height: 100px; resize: none;
+  padding: 8px; border: 0; outline: 0; background: transparent; color: inherit; font: inherit;
+}
+.assistant-form:focus-within { border-color: var(--blue); }
+.assistant-form button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+.assistant-dialog .assistant-confirm { background: var(--blue); color: #fff; }
+.assistant-dialog button:disabled { opacity: .45; cursor: default; }
+.assistant-error { color: var(--rt); margin: 0; font-size: 13px; }
+.assistant-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--t2); font-size: 11px; }
+.assistant-foot button { padding: 4px 7px; background: transparent; color: var(--blue); border-radius: 8px; font-size: 11px; }
+.assistant-dialog button:focus-visible, .assistant-launch:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .assistant-launch { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+  .assistant-dialog { inset: auto 16px 16px auto; max-height: calc(100dvh - 32px); padding: 14px; }
+  .assistant-orb-button { width: 72px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-ribbon, .orb-core { animation: none; }
+}

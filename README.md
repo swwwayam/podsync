@@ -4,6 +4,18 @@ A browser-based monthly roster planner for a multi-brand operations team. The sa
 
 ## Run locally
 
+## Prompt assistant
+
+Copy `.env.example` to `.env` in the project root and set `GROQ_API_KEY` to your Groq API key. Optionally change `GROQ_MODEL` from the default `openai/gpt-oss-20b` to another Groq model supporting strict structured outputs. Restart Podsync after changing the file. Open **Assistant** to send a prompt. Prompts and employee/process names are sent to Groq. Usage is subject to your Groq plan and limits.
+
+Select the desired roster month first. Supported prompts can assign leave or comp-off, allocate an eligible employee to a process, regenerate the selected month, open conflicts, or publish a valid roster. Each proposed action requires confirmation. Unsupported or ambiguous requests may need clarification. Regeneration replaces manual edits.
+
+The microphone button uses browser speech recognition when available. Microphone permission may be required, and the browser's speech service may process audio remotely. Typed input works in other browsers.
+
+The Vite development server, the local production server and the Vercel API route support the assistant. For Vercel, set `GROQ_API_KEY` in the project's environment variables and redeploy. A static-only host will need an equivalent server endpoint.
+
+## Local setup
+
 Install Node.js 20.19+ or 22.12+. From this directory run
 
 ```sh

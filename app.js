@@ -1,4 +1,5 @@
 import {createSeed} from './seed.js';
+import {prepareAction} from './assistant-actions.js';
 import {monthDates, weekday, required, dayStatus, generate, validate, recommendations, simulateLeave, weekStart} from './engine.js';
 
 const paths={
@@ -399,4 +400,21 @@ document.addEventListener('submit',e=>{
     Object.values(state.rosters).forEach(r=>r.status='Draft');close();commit();toast('Record saved. Review roster validation.');return;
   }
 });
+if (typeof window !== 'undefined') window.podsyncAssistant = {
+  context() {
+    const now=new Date();
+    const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+    return {month:state.month,today,employees:state.data.employees.map(({id,name})=>({id,name})),
+      processes:state.data.processes.map(p=>({id:p.id,label:processLabel(p.id)}))};
+  },
+  preview(action) {
+    const {summary,issues}=prepareAction(state,action);
+    return {summary,issues};
+  },
+  apply(action) {
+    const proposal=prepareAction(state,action);
+    if(action.type==='conflicts') {navigate('conflicts');return;}
+    state=proposal.next;commit();toast('Assistant action applied.');
+  }
+};
 render();

@@ -16,6 +16,10 @@ test('workspace renders navigation and opens editing dialogs',async()=>{
   globalThis.localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)};
   globalThis.window={scrollTo(){}};
   await import('./app.js');
+  const context=window.podsyncAssistant.context();
+  assert.ok(context.employees.length>=30);
+  assert.ok(context.processes.length>0);
+  assert.ok(context.processes.every(p=>typeof p.id==='string' && typeof p.label==='string'));
   assert.match(elements['#app'].innerHTML,/Dashboard/);
   assert.match(elements['#app'].innerHTML,/Dashboard — Podsync/);
   assert.match(elements['#app'].innerHTML,/January 2027/);
